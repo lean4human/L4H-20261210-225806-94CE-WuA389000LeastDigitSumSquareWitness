@@ -24,6 +24,30 @@
           "value": "该公式确定了指定剩余类中每个下标对应的最小正整数见证，既证明见证存在，也排除所有更小的候选值。"
         }
       },
+      "review": {
+        "boundary_cases": "Parameter zero gives index five and candidate nineteen, consistent with the original data. Zero is excluded as a candidate. The positive right-hand side makes the empty-set sentinel incompatible with the claimed equality.",
+        "correspondence": {
+          "conclusion": "The explicit candidate in the target has precisely the coefficient, exponent and subtraction of the original formula. IsLeast asserts membership and minimality, which together express equality to the sequence value at the claimed index.",
+          "correspondence": "Since the proposed value is positive, the source equality is equivalent to its being the least member of the defining set even with the negative-one empty-set convention. The target expresses this directly.",
+          "definitions": "The original base-ten digit sum is the sum of Mathlib’s base-ten digit list. The source sequence selects the least positive integer meeting both divisibility tests and has a negative-one sentinel when none exists.",
+          "hypotheses": "Every natural parameter gives a positive divisor in the residue class five modulo nine. The target imposes positivity on the witness and both required divisibilities, with no extra restriction on the parameter.",
+          "reviewer": "site-review-ZaouV5yO34Q1vr_R2G0ZuaCcyXhQo44GJvTWbYNqoHo",
+          "scope": "The full Wu conjecture is covered, including the parameter zero and every larger natural parameter. Corneth’s separate question about the ratio depending only on the index modulo nine and other residue classes are outside this claim.",
+          "source_statement": "OEIS A389000, FORMULA, Chai Wah Wu, October 1, 2025, gives the closed formula for every nonnegative parameter. The sequence NAME and PROG specify the least positive simultaneous witness."
+        },
+        "dependencies": "The target uses the natural digit sum, natural divisibility and standard least-element relation from Mathlib. It requires no extra mathematical assumptions. The fixed upstream proof constructs the same IsLeast assertion directly.",
+        "domains": "The parameter, index, candidate, digit-list entries and digit sums use natural numbers. The parameter may be zero, and the index and eligible candidate are positive. The source sentinel uses an integer value only in the no-witness case.",
+        "evidence": {
+          "audit_sha256": "e908041ed5a5fe9c7da31d86ac50c6c6d77022b00e90c1927a2a99969eeac343",
+          "owner_pull_request": 1,
+          "proposal_sha256": "98406cd4d5bf2b27b2d6c901748af09ff21368f221768a1bda6069381c80d92e"
+        },
+        "nonvacuity": "The least-element assertion includes the existence and feasibility of its explicit candidate for every parameter. It is not a conditional assertion that assumes a witness already exists.",
+        "preparer": "site-publication-f0a28d16f2a852411114e788c63b9b1e5e13e10d",
+        "reviewer": "site-review-ZaouV5yO34Q1vr_R2G0ZuaCcyXhQo44GJvTWbYNqoHo",
+        "source_sha256": "1fe7048617cec1c17822aa29698819a06be66748d5024a66df66d4a271563716",
+        "target_digest": "465e0f57073cfcca86dcdc3e523ac1e19e5a79b2ab78f7dc80be03851fe4b41b"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "f0a28d16f2a852411114e788c63b9b1e5e13e10d",
         "sha256": "1fe7048617cec1c17822aa29698819a06be66748d5024a66df66d4a271563716"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "465e0f57073cfcca86dcdc3e523ac1e19e5a79b2ab78f7dc80be03851fe4b41b"
     }
   }
