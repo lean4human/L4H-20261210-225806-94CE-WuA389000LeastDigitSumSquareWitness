@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case m equal to zero is included. The index is then five and the stated candidate is nineteen. Natural subtraction is exact since the minuend is positive.",
+      "clause": "universal-index-and-value",
+      "conclusion": "IsLeast at the explicit candidate asserts the equality of the sequence value with that candidate by membership and a lower-bound property for the entire witness set.",
+      "definitions": "The index is nine times m plus five, and the candidate is twice ten raised to the power two times m plus one, minus one.",
+      "dependencies": "The natural number operations and the order-theoretic IsLeast predicate give the arithmetic and leastness used in the conjecture.",
+      "hypotheses": "Every natural m gives a positive index. No extra condition on m or existence assumption restricts the universal conjecture.",
+      "nonvacuity": "The target requires the specified candidate to belong to the witness set for each m, independently of any smaller candidates.",
+      "quantifiers": "Both the OEIS conjecture and the frozen target quantify over every nonnegative integer m, without any upper bound.",
+      "scope_and_credit": "This is Wu’s full conjecture dated October 1, 2025 in the OEIS FORMULA section, and corresponds to Theorem 1.5 of the fixed Trureturing Blueprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The digit sum at zero is zero even if the digit list representation is empty. The positive candidate condition excludes zero from the witness set.",
+      "clause": "decimal-digit-sum",
+      "conclusion": "The digit sums in the Lean divisibility predicates are exactly those occurring in the OEIS sequence definition and frozen manuscript.",
+      "definitions": "The Mathlib expression Nat.digits with base ten lists decimal digits, and List.sum adds those digits. This is the specified base-ten digit sum.",
+      "dependencies": "Mathlib.Data.Nat.Digits.Div provides the base-ten digit representation and the target uses the ordinary natural list sum.",
+      "hypotheses": "The argument of the digit sum is a natural number. Both a candidate and its square have this type without further restrictions.",
+      "nonvacuity": "The digit-sum function is defined for all natural numbers, including the particular positive witness appearing in the conjecture.",
+      "quantifiers": "The manuscript defines a decimal digit sum for every nonnegative integer, and the target applies it to natural candidates and their squares.",
+      "scope_and_credit": "The digit sum is the definition used by Arjun Maneesh Agarwal’s OEIS sequence entry and by the later Wu conjecture, as confirmed in the source NAME section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The set excludes zero even though zero would satisfy both divisibility tests. There is no imposed digit length or upper cutoff on k.",
+      "clause": "least-positive-simultaneous-witness",
+      "conclusion": "The proposed member must be no greater than every member of the set. This is the least positive witness required by the sequence definition.",
+      "definitions": "The witness set consists of positive naturals whose decimal digit sum and whose square’s decimal digit sum are both divisible by the same n.",
+      "dependencies": "Natural divisibility, base-ten digits, list sum and the standard order on naturals express all witness conditions using the target imports.",
+      "hypotheses": "The positivity test excludes zero, and both divisibility tests are conjunctive. The restricted index nine times m plus five is positive throughout.",
+      "nonvacuity": "IsLeast includes membership, so the candidate must be positive and satisfy the two divisibilities rather than merely satisfy a lower-bound inequality.",
+      "quantifiers": "IsLeast requires membership of the proposed value and compares it with every natural k satisfying the defining predicates for the given index.",
+      "scope_and_credit": "The OEIS NAME, OFFSET and Haskell PROG sections corroborate the positive search domain, both tests and leastness. Wu’s conjecture concerns this exact sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an empty witness set IsLeast is false and the original equation is false since negative one differs from the positive proposed value.",
+      "clause": "empty-set-convention",
+      "conclusion": "Equality to the displayed positive integer requires existence of a witness. Expressing this equality as IsLeast therefore preserves the complete conjecture, including its existence requirement.",
+      "definitions": "In the source the sequence is negative one when the witness set is empty, and the least positive member when it is nonempty.",
+      "dependencies": "This correspondence uses the source’s negative-one convention and the standard meaning of IsLeast. The target need not encode the sequence at unrelated indices.",
+      "hypotheses": "The right-hand side is a positive integer for every natural m because the exponent is at least one. No premise assumes the witness set is inhabited.",
+      "nonvacuity": "For the claimed indices the membership component of IsLeast provides an actual witness, so a convention for the empty set cannot make the assertion vacuously true.",
+      "quantifiers": "The empty-set convention concerns the sequence at positive indices. The conjecture quantifies over every index of the form nine times a natural m plus five.",
+      "scope_and_credit": "The negative-one convention is from the original sequence NAME. The Blueprint uses natural infimum with zero for an empty set, but its proof supplies IsLeast at all indices in Wu’s claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "98406cd4d5bf2b27b2d6c901748af09ff21368f221768a1bda6069381c80d92e",
+  "repository": "lean4human/L4H-20261210-225806-94CE-WuA389000LeastDigitSumSquareWitness",
+  "reviewer_operation": "site-review-ZaouV5yO34Q1vr_R2G0ZuaCcyXhQo44GJvTWbYNqoHo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS sequence NAME, OFFSET, positive Haskell search and FORMULA line dated October 1, 2025 establish the exact definition, domain and entire Wu conjecture. The frozen manuscript repeats the explicit closed formula, both divisibilities, positivity, leastness and empty-set convention. For each nonnegative parameter the proposed value is positive, so the source equation is equivalent to the frozen IsLeast assertion, including when the witness set would be empty. All quantified indices and both divisibility tests are included. The independent Corneth question and other displayed formulas concern different claims. Both language versions match the manuscript and Lean target.",
+  "source_digest": "1fe7048617cec1c17822aa29698819a06be66748d5024a66df66d4a271563716",
+  "target_id": "proposition"
+}
