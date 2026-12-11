@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every nonnegative integer $m$,\n$$\na(9m+5)=2\\cdot 10^{2m+1}-1.\n$$",
+      "id": "universal-index-and-value",
+      "lean_fragment": "∀ m : ℕ,\n    let n := 9 * m + 5\n    IsLeast {k : ℕ | 0 < k ∧ n ∣ (Nat.digits 10 k).sum ∧ n ∣ (Nat.digits 10 (k ^ 2)).sum}\n      (2 * 10 ^ (2 * m + 1) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $x$, let $s_{10}(x)$ be the sum of its decimal digits.",
+      "id": "decimal-digit-sum",
+      "lean_fragment": "(Nat.digits 10 k).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the least positive integer $k$ for which both $n\\mid s_{10}(k)$ and $n\\mid s_{10}(k^2)$.",
+      "id": "least-positive-simultaneous-witness",
+      "lean_fragment": "IsLeast {k : ℕ | 0 < k ∧ n ∣ (Nat.digits 10 k).sum ∧ n ∣ (Nat.digits 10 (k ^ 2)).sum}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If no such $k$ exists, set $a(n)=-1$.",
+      "id": "empty-set-convention",
+      "lean_fragment": "IsLeast {k : ℕ | 0 < k ∧ n ∣ (Nat.digits 10 k).sum ∧ n ∣ (Nat.digits 10 (k ^ 2)).sum}\n      (2 * 10 ^ (2 * m + 1) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0a28d16f2a852411114e788c63b9b1e5e13e10d",
+  "reading": {
+    "en": {
+      "contribution": "The target determines the explicit least simultaneous witness for every nonnegative parameter. Its least-element statement includes existence, both divisibilities, and exclusion of every smaller positive witness. The fixed Trureturing Blueprint records a complete proof of this conjecture.",
+      "credit": "Chai Wah Wu proposed the conjecture in OEIS A389000 on October 1, 2025. Arjun Maneesh Agarwal authored the sequence entry on September 22, 2025. The later Trureturing Blueprint, The Least Simultaneous Digit-Sum Witness, Theorem 1.5, records the complete Lean proof.",
+      "motivation": "The sequence asks for the first positive integer whose decimal digit sum and whose square’s decimal digit sum are multiples of a prescribed positive divisor. Wu conjectured a closed formula on one full residue class of indices modulo nine.",
+      "statement": "Prove that for every nonnegative integer $m$,\n$$\na(9m+5)=2\\cdot 10^{2m+1}-1.\n$$",
+      "title": "Wu’s conjecture on the least simultaneous digit-sum witness (OEIS A389000)"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个非负整数参数确定显式的最小双重见证，既要求见证存在且满足两个整除条件，也排除全部更小的正整数见证。固定版本的 Trureturing Blueprint 已登记该猜想的完整证明。",
+      "credit": "Chai Wah Wu 于二〇二五年十月一日在 OEIS A389000 提出猜想。Arjun Maneesh Agarwal 于二〇二五年九月二十二日创建数列条目。其后的 Trureturing Blueprint《最小双重数位和见证》定理 1.5 登记了完整 Lean 证明。",
+      "motivation": "该数列寻找自身及其平方的十进制数位和均为给定正整数倍数的最小正整数。Chai Wah Wu 对模九的一个完整剩余类中的数列值提出了闭式猜想。",
+      "statement": "证明对每个非负整数 $m$，都有\n$$\na(9m+5)=2\\cdot 10^{2m+1}-1.\n$$",
+      "title": "Chai Wah Wu 关于最小双重数位和见证的猜想（OEIS A389000）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-225806-94CE-WuA389000LeastDigitSumSquareWitness",
+  "review_scope": {
+    "boundary_cases": "Parameter zero gives index five and candidate nineteen, consistent with the original data. Zero is excluded as a candidate. The positive right-hand side makes the empty-set sentinel incompatible with the claimed equality.",
+    "correspondence": {
+      "conclusion": "The explicit candidate in the target has precisely the coefficient, exponent and subtraction of the original formula. IsLeast asserts membership and minimality, which together express equality to the sequence value at the claimed index.",
+      "correspondence": "Since the proposed value is positive, the source equality is equivalent to its being the least member of the defining set even with the negative-one empty-set convention. The target expresses this directly.",
+      "definitions": "The original base-ten digit sum is the sum of Mathlib’s base-ten digit list. The source sequence selects the least positive integer meeting both divisibility tests and has a negative-one sentinel when none exists.",
+      "hypotheses": "Every natural parameter gives a positive divisor in the residue class five modulo nine. The target imposes positivity on the witness and both required divisibilities, with no extra restriction on the parameter.",
+      "reviewer": "site-review-ZaouV5yO34Q1vr_R2G0ZuaCcyXhQo44GJvTWbYNqoHo",
+      "scope": "The full Wu conjecture is covered, including the parameter zero and every larger natural parameter. Corneth’s separate question about the ratio depending only on the index modulo nine and other residue classes are outside this claim.",
+      "source_statement": "OEIS A389000, FORMULA, Chai Wah Wu, October 1, 2025, gives the closed formula for every nonnegative parameter. The sequence NAME and PROG specify the least positive simultaneous witness."
+    },
+    "dependencies": "The target uses the natural digit sum, natural divisibility and standard least-element relation from Mathlib. It requires no extra mathematical assumptions. The fixed upstream proof constructs the same IsLeast assertion directly.",
+    "domains": "The parameter, index, candidate, digit-list entries and digit sums use natural numbers. The parameter may be zero, and the index and eligible candidate are positive. The source sentinel uses an integer value only in the no-witness case.",
+    "nonvacuity": "The least-element assertion includes the existence and feasibility of its explicit candidate for every parameter. It is not a conditional assertion that assumes a witness already exists.",
+    "preparer": "site-publication-f0a28d16f2a852411114e788c63b9b1e5e13e10d",
+    "reviewer": "site-review-ZaouV5yO34Q1vr_R2G0ZuaCcyXhQo44GJvTWbYNqoHo",
+    "source_sha256": "1fe7048617cec1c17822aa29698819a06be66748d5024a66df66d4a271563716",
+    "target_digest": "465e0f57073cfcca86dcdc3e523ac1e19e5a79b2ab78f7dc80be03851fe4b41b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS A389000, FORMULA, conjecture dated October 1, 2025",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu proposed the conjecture. Arjun Maneesh Agarwal authored the sequence entry. The Trureturing Blueprint records the complete Lean proof.",
+    "revision": "f0a28d16f2a852411114e788c63b9b1e5e13e10d",
+    "sha256": "1fe7048617cec1c17822aa29698819a06be66748d5024a66df66d4a271563716"
+  },
+  "source_digest": "1fe7048617cec1c17822aa29698819a06be66748d5024a66df66d4a271563716",
+  "sources": {
+    "README.md": {
+      "sha256": "1fe7048617cec1c17822aa29698819a06be66748d5024a66df66d4a271563716"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Div\nimport Mathlib.Order.Lattice.Nat\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ,\n    let n := 9 * m + 5\n    IsLeast {k : ℕ | 0 < k ∧ n ∣ (Nat.digits 10 k).sum ∧ n ∣ (Nat.digits 10 (k ^ 2)).sum}\n      (2 * 10 ^ (2 * m + 1) - 1)\n",
+    "state": "preparing",
+    "target_digest": "465e0f57073cfcca86dcdc3e523ac1e19e5a79b2ab78f7dc80be03851fe4b41b"
+  },
+  "target_id": "proposition"
+}
